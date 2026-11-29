@@ -1,0 +1,4 @@
+partitions,algorithm,seconds
+2,Eclat (RDD),24.011475000006612
+4,Eclat (RDD),34.443378299998585
+8,Eclat (RDD),51.114100500009954

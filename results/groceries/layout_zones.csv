@@ -1,0 +1,9 @@
+zone,anchor,n_products,shelf_order,zone_support,mean_internal_lift,adjacent_pairs_linked
+1,soda,12,soda | oil | beverages | sausage | curd | frozen meals | grapes | frozen vegetables | bottled beer | misc. beverages | bottled water | sugar,0.42130588785671325,1.2142533276693734,5/11
+2,whole milk,9,whole milk | semi-finished bread | detergent | yogurt | soft cheese | chewing gum | herbs | ham | specialty bar,0.3256031544476375,1.2116562793104306,3/8
+3,other vegetables,9,other vegetables | frankfurter | pot plants | meat | root vegetables | processed cheese | sliced cheese | hygiene articles | waffles,0.3104992314375459,1.147686439288291,3/8
+4,rolls/buns,10,rolls/buns | packaged fruit/vegetables | seasonal products | red/blush wine | chocolate | pip fruit | hard cheese | berries | ice cream | fruit/vegetable juice,0.29439283566129787,1.1589416488911786,3/9
+5,tropical fruit,9,tropical fruit | flour | cat food | specialty chocolate | citrus fruit | candy | uht-milk | butter | beef,0.26338301142818954,1.2707612003554374,3/8
+6,pastry,6,pastry | napkins | brown bread | canned beer | white bread | salty snack,0.20116286840874156,1.282993341944067,3/5
+7,shopping bags,4,shopping bags | butter milk | dessert | cream cheese,0.1124106128450177,1.1129304241543645,1/3
+8,whipped/sour cream,2,whipped/sour cream | onions,0.06395776248078594,1.2081428326318873,1/1

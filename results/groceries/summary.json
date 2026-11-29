@@ -1,0 +1,109 @@
+{
+  "profile": {
+    "dataset": "Groceries",
+    "raw_rows": 38765,
+    "clean_rows": 38006,
+    "transactions": 14963,
+    "unique_items": 167,
+    "avg_basket_size": 2.539998663369645,
+    "median_basket_size": 2.0,
+    "max_basket_size": 10,
+    "single_item_baskets": 205,
+    "date_from": "2014-01-01",
+    "date_to": "2015-12-30",
+    "min_support": 0.001,
+    "min_support_count": 15,
+    "min_confidence": 0.05,
+    "min_lift": 1.0,
+    "customers": 3898
+  },
+  "cleaning": [
+    {
+      "step": "Raw purchase rows loaded",
+      "rows_before": 38765,
+      "rows_removed": 0,
+      "rows_after": 38765
+    },
+    {
+      "step": "Remove rows with missing values",
+      "rows_before": 38765,
+      "rows_removed": 0,
+      "rows_after": 38765
+    },
+    {
+      "step": "Remove duplicate (member, date, item) rows",
+      "rows_before": 38765,
+      "rows_removed": 759,
+      "rows_after": 38006
+    }
+  ],
+  "benchmark_median_seconds": {
+    "Apriori": 0.12996480002766475,
+    "Eclat": 0.06481089995941147,
+    "FP-Growth": 0.18572260002838448
+  },
+  "fastest_algorithm": "Eclat",
+  "outputs_identical": true,
+  "frequent_itemsets": 750,
+  "itemsets_by_length": {
+    "1": 149,
+    "2": 592,
+    "3": 9
+  },
+  "rules": 94,
+  "rules_lift_gt_1": 94,
+  "max_lift": 2.1829165589087607,
+  "max_confidence": 0.2558139534883721,
+  "median_confidence": 0.08624401913875598,
+  "layout": {
+    "products_placed": 61,
+    "zones": 8,
+    "modularity": 0.6347501425628091,
+    "copurchase_within_zone_optimised": 0.1601066531234129,
+    "copurchase_within_zone_random": 0.13210862112747587,
+    "improvement_factor": 1.211931906918632
+  },
+  "recommender": {
+    "test_baskets_evaluated": 2954,
+    "baskets_where_a_rule_fired": 1806,
+    "rule_coverage": 0.6113744075829384,
+    "train_transactions": 11970,
+    "test_transactions": 2993,
+    "train_period": "2014-01-01 to 2015-07-27",
+    "test_period": "2015-07-27 to 2015-12-30",
+    "train_rules": 82
+  },
+  "recommender_hit_rates": [
+    {
+      "k": 1,
+      "hit_rate_rules": 0.07955314827352743,
+      "hit_rate_popularity": 0.07989167230873392,
+      "relative_gain": -0.004237288135593209
+    },
+    {
+      "k": 3,
+      "hit_rate_rules": 0.1872037914691943,
+      "hit_rate_popularity": 0.18686526743398782,
+      "relative_gain": 0.0018115942028984477
+    },
+    {
+      "k": 5,
+      "hit_rate_rules": 0.25863236289776576,
+      "hit_rate_popularity": 0.25727826675693977,
+      "relative_gain": 0.0052631578947368585
+    },
+    {
+      "k": 10,
+      "hit_rate_rules": 0.4004739336492891,
+      "hit_rate_popularity": 0.3991198375084631,
+      "relative_gain": 0.003392705682782049
+    }
+  ],
+  "environment": {
+    "engine": "local single-node Python (src/mba)",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 4,
+    "repeats": 3
+  }
+}

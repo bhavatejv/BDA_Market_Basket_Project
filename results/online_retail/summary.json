@@ -1,0 +1,131 @@
+{
+  "profile": {
+    "dataset": "UCI Online Retail",
+    "raw_rows": 541909,
+    "clean_rows": 522504,
+    "transactions": 19773,
+    "unique_items": 3986,
+    "avg_basket_size": 26.143427906741515,
+    "median_basket_size": 15.0,
+    "max_basket_size": 1106,
+    "single_item_baskets": 1500,
+    "date_from": "2010-12-01",
+    "date_to": "2011-12-09",
+    "min_support": 0.01,
+    "min_support_count": 198,
+    "min_confidence": 0.3,
+    "min_lift": 1.0,
+    "total_revenue": 10246820.870000001,
+    "countries": 38,
+    "customers": 4334
+  },
+  "cleaning": [
+    {
+      "step": "Raw invoice lines loaded",
+      "rows_before": 541909,
+      "rows_removed": 0,
+      "rows_after": 541909
+    },
+    {
+      "step": "Remove cancelled invoices (InvoiceNo starts with 'C')",
+      "rows_before": 541909,
+      "rows_removed": 9288,
+      "rows_after": 532621
+    },
+    {
+      "step": "Remove non-positive Quantity / UnitPrice",
+      "rows_before": 532621,
+      "rows_removed": 2517,
+      "rows_after": 530104
+    },
+    {
+      "step": "Remove missing product Description",
+      "rows_before": 530104,
+      "rows_removed": 0,
+      "rows_after": 530104
+    },
+    {
+      "step": "Remove non-product codes (POST, DOT, M, BANK CHARGES, ...)",
+      "rows_before": 530104,
+      "rows_removed": 2379,
+      "rows_after": 527725
+    },
+    {
+      "step": "Remove exact duplicate lines",
+      "rows_before": 527725,
+      "rows_removed": 5221,
+      "rows_after": 522504
+    }
+  ],
+  "benchmark_median_seconds": {
+    "Apriori": 10.42391889996361,
+    "Eclat": 1.1450699000270106,
+    "FP-Growth": 6.471874299983028
+  },
+  "fastest_algorithm": "Eclat",
+  "outputs_identical": true,
+  "frequent_itemsets": 1892,
+  "itemsets_by_length": {
+    "1": 822,
+    "2": 819,
+    "3": 228,
+    "4": 22,
+    "5": 1
+  },
+  "rules": 1502,
+  "rules_lift_gt_1": 1502,
+  "max_lift": 78.77380041212834,
+  "max_confidence": 0.9530516431924883,
+  "median_confidence": 0.5204002438560384,
+  "layout": {
+    "products_placed": 246,
+    "zones": 48,
+    "modularity": 0.8836146085701068,
+    "copurchase_within_zone_optimised": 0.6906870840214182,
+    "copurchase_within_zone_random": 0.04651119360547372,
+    "improvement_factor": 14.849910967241527
+  },
+  "recommender": {
+    "test_baskets_evaluated": 3686,
+    "baskets_where_a_rule_fired": 2966,
+    "rule_coverage": 0.8046663049376017,
+    "train_transactions": 15818,
+    "test_transactions": 3955,
+    "train_period": "2010-12-01 to 2011-10-26",
+    "test_period": "2011-10-26 to 2011-12-09",
+    "train_rules": 1596
+  },
+  "recommender_hit_rates": [
+    {
+      "k": 1,
+      "hit_rate_rules": 0.04476397178513294,
+      "hit_rate_popularity": 0.007325013564839935,
+      "relative_gain": 5.111111111111111
+    },
+    {
+      "k": 3,
+      "hit_rate_rules": 0.07759088442756376,
+      "hit_rate_popularity": 0.017905588714053174,
+      "relative_gain": 3.333333333333334
+    },
+    {
+      "k": 5,
+      "hit_rate_rules": 0.0968529571351058,
+      "hit_rate_popularity": 0.02387411828540423,
+      "relative_gain": 3.0568181818181817
+    },
+    {
+      "k": 10,
+      "hit_rate_rules": 0.12235485621269669,
+      "hit_rate_popularity": 0.0352685838307108,
+      "relative_gain": 2.4692307692307693
+    }
+  ],
+  "environment": {
+    "engine": "local single-node Python (src/mba)",
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "cpu_count": 4,
+    "repeats": 3
+  }
+}

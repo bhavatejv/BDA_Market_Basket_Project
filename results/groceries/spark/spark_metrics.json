@@ -1,0 +1,44 @@
+{
+  "dataset": "Groceries",
+  "spark_version": "4.3.0",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "master": "local[*]",
+  "default_parallelism": 8,
+  "partitions": 8,
+  "repeats": 3,
+  "transactions": 14963,
+  "clean_rows": 38006,
+  "min_support": 0.001,
+  "min_support_count": 15,
+  "min_confidence": 0.05,
+  "preprocessing_seconds": 18.153274700045586,
+  "median_seconds": {
+    "Apriori (RDD)": 108.55170920002274,
+    "Eclat (RDD)": 47.15876809996553,
+    "FP-Growth (MLlib)": 2.553228200005833
+  },
+  "itemsets": 750,
+  "rules": 94,
+  "outputs_identical": true,
+  "cleaning": [
+    {
+      "step": "Raw purchase rows loaded",
+      "rows_before": 38765,
+      "rows_removed": 0,
+      "rows_after": 38765
+    },
+    {
+      "step": "Remove rows with missing values",
+      "rows_before": 38765,
+      "rows_removed": 0,
+      "rows_after": 38765
+    },
+    {
+      "step": "Remove duplicate (member, date, item) rows",
+      "rows_before": 38765,
+      "rows_removed": 759,
+      "rows_after": 38006
+    }
+  ]
+}

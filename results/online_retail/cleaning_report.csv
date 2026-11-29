@@ -1,0 +1,7 @@
+step,rows_before,rows_removed,rows_after
+Raw invoice lines loaded,541909,0,541909
+Remove cancelled invoices (InvoiceNo starts with 'C'),541909,9288,532621
+Remove non-positive Quantity / UnitPrice,532621,2517,530104
+Remove missing product Description,530104,0,530104
+"Remove non-product codes (POST, DOT, M, BANK CHARGES, ...)",530104,2379,527725
+Remove exact duplicate lines,527725,5221,522504

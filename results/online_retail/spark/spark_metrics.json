@@ -1,0 +1,61 @@
+{
+  "dataset": "UCI Online Retail",
+  "spark_version": "4.3.0",
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "master": "local[*]",
+  "default_parallelism": 8,
+  "partitions": 8,
+  "repeats": 1,
+  "transactions": 19773,
+  "clean_rows": 522504,
+  "min_support": 0.01,
+  "min_support_count": 198,
+  "min_confidence": 0.3,
+  "preprocessing_seconds": 51.304387199983466,
+  "median_seconds": {
+    "Eclat (RDD)": 52.803933900024276
+  },
+  "itemsets": 1892,
+  "rules": 1502,
+  "outputs_identical": true,
+  "fpgrowth_skipped": true,
+  "cleaning": [
+    {
+      "step": "Raw invoice lines loaded",
+      "rows_before": 541909,
+      "rows_removed": 0,
+      "rows_after": 541909
+    },
+    {
+      "step": "Remove cancelled invoices (InvoiceNo starts with 'C')",
+      "rows_before": 541909,
+      "rows_removed": 9288,
+      "rows_after": 532621
+    },
+    {
+      "step": "Remove non-positive Quantity / UnitPrice",
+      "rows_before": 532621,
+      "rows_removed": 2517,
+      "rows_after": 530104
+    },
+    {
+      "step": "Remove missing product Description",
+      "rows_before": 530104,
+      "rows_removed": 0,
+      "rows_after": 530104
+    },
+    {
+      "step": "Remove non-product codes (POST, DOT, M, BANK CHARGES, ...)",
+      "rows_before": 530104,
+      "rows_removed": 2379,
+      "rows_after": 527725
+    },
+    {
+      "step": "Remove exact duplicate lines",
+      "rows_before": 527725,
+      "rows_removed": 5221,
+      "rows_after": 522504
+    }
+  ]
+}

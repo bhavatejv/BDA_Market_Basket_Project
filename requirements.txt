@@ -1,4 +1,19 @@
-pyspark>=3.5,<4
+# Core analysis (run_analysis.py, tests)
 pandas>=2.0
+numpy>=1.24
 matplotlib>=3.7
+networkx>=3.0
 openpyxl>=3.1
+
+# Big data engine (spark_pipeline.py) - needs Java 17 (or 11) on PATH
+pyspark>=3.5,<5
+
+# Dashboard (app.py)
+streamlit>=1.39
+
+# Tests
+pytest>=7
+
+# Report / slide builders (scripts/)
+python-docx>=1.1
+python-pptx>=0.6.23

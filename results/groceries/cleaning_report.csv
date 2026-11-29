@@ -1,0 +1,4 @@
+step,rows_before,rows_removed,rows_after
+Raw purchase rows loaded,38765,0,38765
+Remove rows with missing values,38765,0,38765
+"Remove duplicate (member, date, item) rows",38765,759,38006

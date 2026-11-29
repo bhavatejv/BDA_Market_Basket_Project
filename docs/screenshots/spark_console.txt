@@ -1,0 +1,35 @@
+(.venv) PS D:\BDA_Market_Basket_Project> python spark_pipeline.py --dataset online_retail --repeats 1 --skip-fpgrowth --skip-apriori --driver-memory 2g
+[spark 16:53:44] JVM thread stack option: ['-Xss512m']
+[spark 16:53:44] Spark 4.3.0 | master=local[*]
+[spark 16:53:44] === UCI Online Retail | partitions=8 ===
+[spark 16:54:30] clean rows=522504  transactions=19773  prep=46.3s
+[spark 16:56:18]   Eclat (RDD)        median 60.94s  itemsets=1892
+[spark 16:56:18]   outputs identical across algorithms: True
+[spark 16:56:18]   rules=1502
+[spark 16:56:55]   partitions=2: Eclat (RDD)=24.01s
+[spark 16:57:52]   partitions=4: Eclat (RDD)=34.44s
+[spark 16:59:14]   partitions=8: Eclat (RDD)=51.11s
+[spark 17:00:18]   volume x1 (19773 tx): Eclat (RDD) 61.35s
+   ... volume x2 aborted: "Python worker failed to connect back" (laptop out of memory)
+
+(.venv) PS D:\BDA_Market_Basket_Project> python spark_pipeline.py --dataset online_retail --repeats 1 --skip-fpgrowth --skip-apriori --driver-memory 2g --partitions-list= --scale-factors=
+[spark 17:04:30] Spark 4.3.0 | master=local[*]
+[spark 17:04:30] === UCI Online Retail | partitions=8 ===
+[spark 17:05:21] clean rows=522504  transactions=19773  prep=51.3s
+[spark 17:06:44]   Eclat (RDD)        median 52.80s  itemsets=1892
+[spark 17:06:44]   outputs identical across algorithms: True
+[spark 17:06:44]   rules=1502
+
+(.venv) PS D:\BDA_Market_Basket_Project> python spark_pipeline.py --dataset groceries
+[spark 15:56:35] Spark 4.3.0 | master=local[*]
+[spark 15:56:35] === Groceries | partitions=8 ===
+[spark 15:56:53] clean rows=38006  transactions=14963  prep=18.2s
+[spark 15:57:34]   FP-Growth (MLlib)  median 2.55s  itemsets=750
+[spark 16:03:00]   Apriori (RDD)      median 108.55s  itemsets=750
+   ... (Eclat (RDD) median 47.16s, itemsets=750, outputs identical: True - from spark_metrics.json)
+[spark 16:07:30]   partitions=2: FP-Growth (MLlib)=2.19s, Eclat (RDD)=21.24s
+[spark 16:09:26]   partitions=4: FP-Growth (MLlib)=1.84s, Eclat (RDD)=31.18s
+[spark 16:12:11]   partitions=8: FP-Growth (MLlib)=2.14s, Eclat (RDD)=45.29s
+[spark 16:12:17]   volume x1 (14963 tx): FP-Growth 1.68s
+[spark 16:12:27]   volume x2 (29926 tx): FP-Growth 2.35s
+[spark 16:12:39]   volume x4 (59852 tx): FP-Growth 3.06s

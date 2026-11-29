@@ -1,0 +1,4 @@
+scale_factor,transactions,algorithm,seconds
+1,14963,FP-Growth (MLlib),1.6788602999877185
+2,29926,FP-Growth (MLlib),2.345081500010565
+4,59852,FP-Growth (MLlib),3.0648061000392772
