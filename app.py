@@ -211,8 +211,9 @@ with tabs[3]:
     if basket:
         recs = rec.recommend(basket, k, with_scores=True)
         out = pd.DataFrame(recs, columns=["Recommended item", "Score", "Lift", "Why"])
-        out["Score"] = (out["Score"] * 100).round(1)
-        out["Lift"] = out["Lift"].round(2)
+        # popularity fallbacks have no lift (None) -> make the columns numeric first
+        out["Score"] = (pd.to_numeric(out["Score"], errors="coerce") * 100).round(1)
+        out["Lift"] = pd.to_numeric(out["Lift"], errors="coerce").round(2)
         out["Why"] = out["Why"].str.replace(SEP, " + ", regex=False)
         st.dataframe(out, hide_index=True,
                      column_config={"Score": st.column_config.NumberColumn(
