@@ -159,8 +159,8 @@ def build(toc_pages=None):
         f"This project studies that scenario on two real, public transaction logs: the **UCI Online "
         f"Retail** dataset ({n(up['raw_rows'])} invoice lines, {n(up['unique_items'])} products, "
         f"{up['countries']} countries) and the **Groceries** dataset ({n(gp['raw_rows'])} purchase "
-        f"rows, {gp['unique_items']} grocery items), the same grocery-store setting as the reference "
-        "paper."
+        f"rows, {gp['unique_items']} grocery items). The UCI data is online retail, the same setting as "
+        "the reference paper (online book sales)."
     )
     rp.h2("1.2 Problem statement")
     rp.para(
@@ -190,25 +190,28 @@ def build(toc_pages=None):
     rp.table(
         ["Field", "Details"],
         [
-            ["Title", "Market Basket Analysis for Retail Sales Optimization"],
-            ["Authors", "P. Kumar, K. N. Manisha, M. Nivetha (Rajalakshmi Engineering College, Chennai)"],
-            ["Venue / year", "2024 Second International Conference on Emerging Trends in Information "
-                             "Technology and Engineering (ICETITE), IEEE, 2024"],
-            ["DOI", "10.1109/IC-ETITE58242.2024.10493283"],
-            ["Problem", "Recommend frequently bought grocery items and optimise product placement in "
-                        "the store layout"],
-            ["Dataset", "Grocery-store sample: 10 products, 30 transactions over one month (Oct 2023)"],
-            ["Method", "Preprocessing, then Apriori, FP-Growth and Eclat; rules filtered by support, "
-                       "confidence and lift; the fastest algorithm is used to generate itemsets and a "
-                       "store layout; HTML/CSS website for uploading purchase history"],
-            ["Thresholds", "Absolute minimum support 21 of 30 transactions (70%); minimum confidence 90%"],
-            ["Reported results", "Pair rules with up to 100% confidence (e.g. Milk → Coffee); Eclat had "
-                                 "the lowest execution time; layout groups items that pass the "
-                                 "confidence criterion (paper Fig. 3)"],
+            ["Title", "Comparison of Apriori and FP-Growth Algorithms in Market Basket Analysis for "
+                      "Online Book Sales"],
+            ["Authors", "Sofia Rizkal Karimah, Erika Devi Udayanti (Dian Nuswantoro University)"],
+            ["Journal / year", "Journal of Applied Informatics and Computing (JAIC), vol. 10, no. 1, "
+                               "pp. 566–574, February 2026 (e-ISSN 2548-6861)"],
+            ["Problem", "Compare the performance of Apriori and FP-Growth for mining association "
+                        "patterns in online sales transaction data"],
+            ["Dataset", "Online book sales, January–June 2025: about 294,000 raw transactions, 74,090 "
+                        "after cleaning, 14,482 unique books"],
+            ["Method", "Cleaning, then Apriori and FP-Growth run with several support and confidence "
+                       "values; rules compared by number, content and lift; execution time and memory "
+                       "measured"],
+            ["Thresholds", "Final setting: minimum support 0.004 (0.4%), minimum confidence 0.4 (40%)"],
+            ["Reported results", "Both algorithms give identical rules for every parameter setting; "
+                                 "FP-Growth used 2.19 MB of memory against 469.5 MB for Apriori and is "
+                                 "better on larger data, while Apriori is faster on small, shallow data; "
+                                 "strongest rule has confidence 0.903 and lift 183.3"],
+            ["Limitation noted", "The book data is homogeneous, which limits how far the results generalise"],
         ],
         widths=[1.4, 5.1], caption="Reference paper summary", bold_first_col=True,
     )
-    rp.h2("2.2 Existing approaches (literature reviewed in the paper and recent work)")
+    rp.h2("2.2 Existing approaches (literature survey)")
     rp.table(
         ["Ref.", "Approach", "Contribution", "Limitation noted"],
         [
@@ -232,34 +235,31 @@ def build(toc_pages=None):
              "Needs periodic re-analysis"],
             ["SenthilPandi et al., 2023", "ANN combined with MBA", "Pattern changes around Covid-19",
              "Higher compute; no placement"],
-            ["Kumar et al., 2024 (selected)", "Apriori + FP-Growth + Eclat, layout, website",
-             "Compares 3 algorithms, adds layout", "Toy data; see Section 2.3"],
-            ["Karimah & Udayanti, 2026", "Apriori vs FP-Growth on online book sales (74,090 transactions)",
-             "Identical rules from both; FP-Growth far lighter on memory", "Two algorithms only; single machine"],
+            ["Karimah & Udayanti, 2026 (selected)", "Apriori vs FP-Growth on online book sales (2025)",
+             "Identical rules from both; FP-Growth far lighter on memory", "Two algorithms; single machine"],
         ],
         widths=[1.35, 1.75, 1.75, 1.65], caption="Existing approaches", size=9,
     )
     rp.para(
-        "A recent study by Karimah and Udayanti (2026) compares Apriori and FP-Growth on 74,090 "
-        "online book-sale transactions with 14,482 unique items. Both algorithms produced identical "
-        "association rules, and FP-Growth used far less memory than Apriori (2.19 MB against 469.5 MB). "
-        "This supports two choices in this project: checking that all algorithms return identical "
-        "output before comparing their speed, and testing on real online-retail data (the UCI dataset) "
-        "rather than a small example. This project goes further by adding Eclat, running all three "
-        "algorithms on Apache Spark, and sweeping support and data size."
+        "The existing approach is the one in the selected paper: Apriori and FP-Growth are run on one "
+        "machine on a single dataset, and the study ends with the mined rules. It already shows that both "
+        "algorithms return the same rules and that FP-Growth needs far less memory, which supports two "
+        "choices in this project: checking that the algorithms return identical output before comparing "
+        "their speed, and testing on real online-retail data."
     )
     rp.h2("2.3 Gaps in the existing approach addressed by this project")
     rp.bullets([
-        "**Scale:** the paper's evaluation uses 30 transactions and 10 products, so it cannot show how "
-        "the algorithms behave on real data. We use 541,909 + 38,765 real rows and run on Apache Spark.",
-        "**Fairness of the comparison:** the paper reports execution times but not whether the three "
-        "algorithms produced the same itemsets. We verify identical outputs before comparing times.",
-        "**Single operating point:** one support threshold hides how cost grows; we sweep support and "
-        "data size.",
-        "**No evaluation of the business outputs:** we test recommendations on later, unseen "
-        "transactions against a popularity baseline, and score the layout against random layouts.",
-        "**Manual layout:** the paper groups items by hand from rules; we derive zones algorithmically "
-        "(graph community detection) and order the shelves by lift.",
+        "**Only two algorithms:** the paper compares Apriori and FP-Growth. We add Eclat, the vertical "
+        "(tid-list) algorithm, and compare all three.",
+        "**Single machine:** the paper does not use a distributed framework. We run cleaning, basket "
+        "building and all three algorithms on Apache Spark.",
+        "**One homogeneous dataset:** the authors note that their book data limits generalisation. We use "
+        "two real datasets from different domains (online gift retail and a grocery store).",
+        "**No scaling study:** the paper varies the thresholds but not the data size. We sweep support "
+        "and data size and run partition and volume tests on Spark.",
+        "**Stops at the rules:** the paper does not use the rules. We build a recommender tested on later, "
+        "unseen transactions against a popularity baseline, and a store layout scored against random "
+        "layouts.",
     ])
 
     # =========================================================================
@@ -275,7 +275,7 @@ def build(toc_pages=None):
         "conviction.",
         "Build a rule-based recommender and evaluate it on held-out future transactions.",
         "Derive an optimised store / catalogue layout and quantify its benefit.",
-        "Present everything in an interactive dashboard and compare the findings with the paper.",
+        "Present everything in an interactive dashboard and compare the findings with the reference paper.",
     ])
     rp.h2("3.2 Proposed analysis")
     rp.table(
@@ -297,7 +297,7 @@ def build(toc_pages=None):
         widths=[1.4, 1.8, 1.7, 1.6], caption="Proposed analyses", size=9.5,
     )
     rp.h2("3.3 Interestingness measures")
-    rp.para("For a rule A → B over N transactions (equations 1–4 of the paper, plus two standard measures):")
+    rp.para("For a rule A → B over N transactions (standard definitions):")
     rp.bullets([
         "**Support(A → B)** = count(A ∪ B) / N: how often the items appear together.",
         "**Confidence(A → B)** = support(A ∪ B) / support(A): estimate of P(B | A).",
@@ -316,7 +316,7 @@ def build(toc_pages=None):
             ["Source", "UCI Machine Learning Repository, id 352 (Chen, 2015)",
              "Kaggle “Groceries dataset” (H. Dedhia)"],
             ["Licence", "CC BY 4.0", "Public Kaggle dataset"],
-            ["Domain", "UK online gift retailer (many wholesale buyers)", "Grocery store (paper's domain)"],
+            ["Domain", "UK online gift retailer (many wholesale buyers)", "Grocery store"],
             ["Raw rows", n(up["raw_rows"]), n(gp["raw_rows"])],
             ["Columns", "InvoiceNo, StockCode, Description, Quantity, InvoiceDate, UnitPrice, "
                         "CustomerID, Country", "Member_number, Date, itemDescription"],
@@ -342,7 +342,7 @@ def build(toc_pages=None):
         "After cleaning, product descriptions are normalised (trimmed, whitespace collapsed, upper case "
         "for UCI, lower case for Groceries) and each transaction becomes a set of distinct items "
         "(`groupBy(TransactionID).agg(collect_set(Item))` in Spark). Quantities are ignored for "
-        "mining because association rules work on presence/absence, as in the paper's binary encoding."
+        "mining because association rules work on presence/absence (binary encoding)."
     )
     rp.table(
         ["Property", "UCI Online Retail", "Groceries"],
@@ -380,22 +380,42 @@ def build(toc_pages=None):
         f"{n(U['frequent_itemsets'])} frequent itemsets up to length {max(map(int, U['itemsets_by_length']))} "
         f"in under {max(ub.values()):.0f} seconds on one machine; lower values multiply runtime without "
         f"adding many actionable rules. For Groceries, {pct(gp['min_support'], 1)} "
-        f"({gp['min_support_count']} trips) is needed to obtain any pairs at all. The paper's 70% "
-        "threshold would return no item at all on either real dataset: the most frequent UCI product "
-        "appears in 11% of invoices and whole milk in 16% of grocery trips."
+        f"({gp['min_support_count']} trips) is needed to obtain any pairs at all. High thresholds return "
+        "nothing on real data: the most frequent UCI product appears in 11% of invoices and whole milk in "
+        "16% of grocery trips. The reference paper likewise needed a low support (0.4%) on its book data."
     )
 
     # =========================================================================
     rp.h1(f"5. {SECTIONS[4]}")
     rp.h2("5.1 Workflow")
-    rp.figure(os.path.join(ROOT, "docs", "figures", "workflow.png"),
-              "Big-data workflow (extends Fig. 1 of the paper)", 6.4)
+    rp.figure(os.path.join(ROOT, "docs", "figures", "workflow.png"), "Big-data workflow", 6.4)
     rp.para(
-        "The workflow follows Fig. 1 of the paper (collection → preprocessing → three algorithms → "
-        "select the most efficient → frequent itemsets → layout) and adds Spark execution, an "
-        "explicit verification step, and evaluation of the recommender and layout."
+        "The workflow goes from data collection to preprocessing, basket building, frequent itemset "
+        "mining with three algorithms, verification, rule generation and the applications. Compared with "
+        "the reference paper, it adds Spark execution, a third algorithm (Eclat), an explicit "
+        "verification step, and evaluation of the recommender and layout."
     )
-    rp.h2("5.2 Spark architecture")
+    rp.h2("5.2 System architecture")
+    rp.figure(os.path.join(ROOT, "docs", "figures", "architecture.png"),
+              "Layered system architecture", 5.6)
+    rp.para("The system is built in six layers. Each layer only uses the output of the layer above it:")
+    rp.bullets([
+        "**Data sources:** the two raw files (UCI Online Retail .csv.gz and Groceries .csv) in data/raw.",
+        "**Processing layer (Apache Spark):** the driver builds the execution plan; executors read and "
+        "clean the CSV partitions with the DataFrame API and build one basket (set of items) per "
+        "transaction with groupBy and collect_set. The baskets are cached.",
+        "**Mining layer:** frequent itemsets are mined by MLlib FP-Growth and by our RDD-based Apriori "
+        "and Eclat on Spark, and by the same three algorithms in the local Python engine (src/mba). "
+        "A verification step checks that every algorithm returns the identical itemsets and records "
+        "the execution times.",
+        "**Analytics layer:** association rules with support, confidence, lift, leverage and conviction; "
+        "the rule-based recommender; and the layout optimiser (lift graph and Louvain zones).",
+        "**Storage:** all outputs are written as CSV, JSON and PNG files under results/. The project "
+        "does not need a database server.",
+        "**Presentation layer:** the Streamlit dashboard (app.py, 7 tabs) reads the result files; the "
+        "report and slides are generated from the same files.",
+    ])
+    rp.h2("5.3 Spark execution model")
     rp.bullets([
         "**Driver:** builds the plan, generates Apriori candidates, collects the (small) mining results.",
         "**Executors:** read and clean the CSV partitions, build baskets (shuffle on TransactionID), "
@@ -406,7 +426,7 @@ def build(toc_pages=None):
         "`winutils.exe` requirement of `DataFrame.write` on Windows; `--master` switches from "
         "`local[*]` to a YARN or standalone cluster without code changes.",
     ])
-    rp.h2("5.3 Ingestion, cleaning and baskets in Spark")
+    rp.h2("5.4 Ingestion, cleaning and baskets in Spark")
     rp.code('''
 df = spark.read.csv(path, header=True, schema=RETAIL_SCHEMA)        # 541,909 rows, gzip
 df = (df.filter(~F.upper("InvoiceNo").startswith("C"))              # cancellations
@@ -419,7 +439,7 @@ baskets = (df.groupBy("TransactionID")
              .agg(F.array_sort(F.collect_set("Item")).alias("items"))
              .repartition(partitions).cache())
 ''')
-    rp.h2("5.4 The three algorithms on Spark")
+    rp.h2("5.5 The three algorithms on Spark")
     rp.para(
         "**FP-Growth: Spark MLlib.** `pyspark.ml.fpm.FPGrowth` implements parallel FP-Growth (PFP, "
         "Li et al., 2008): items are grouped, each group's conditional transactions are shuffled to "
@@ -444,7 +464,7 @@ rules    = model.associationRules      # antecedent, consequent, confidence, lif
         "executors. Each executor runs depth-first Eclat with bitset intersections and no further "
         "communication."
     )
-    rp.h2("5.5 Single-node engine and verification")
+    rp.h2("5.6 Single-node engine and verification")
     rp.para(
         "The same three algorithms are implemented from scratch in src/mba/algorithms.py with one "
         "interface: transactions in, a dictionary of itemset → support count out. The local engine "
@@ -452,7 +472,7 @@ rules    = model.associationRules      # antecedent, consequent, confidence, lif
         "automated tests (tests/test_algorithms.py), which check:"
     )
     rp.bullets([
-        "all three algorithms equal a brute-force enumeration on the paper's Table 1 transactions and "
+        "all three algorithms equal a brute-force enumeration on a small 30-transaction example and "
         "on 24 random databases;",
         "the Spark Apriori and Eclat code equals the local result for 1, 3 and 7 partitions (run "
         "through an in-process stand-in for the RDD API);",
@@ -461,7 +481,7 @@ rules    = model.associationRules      # antecedent, consequent, confidence, lif
     ])
     rp.para("At run time, the pipeline also refuses to report timings unless the three algorithms "
             "return exactly the same itemsets.")
-    rp.h2("5.6 Recommender and layout optimisation")
+    rp.h2("5.7 Recommender and layout optimisation")
     rp.para(
         "**Recommender.** For a basket B, every rule A → c with A ⊆ B fires for c. A candidate's "
         "score is max(confidence, support(c)): a rule only changes the ranking when it is more "
@@ -478,7 +498,7 @@ rules    = model.associationRules      # antecedent, consequent, confidence, lif
         "**Evaluation:** the share of co-purchased pairs (weighted by count) that fall inside one "
         "zone, compared with 200 random layouts with the same zone sizes."
     )
-    rp.h2("5.7 Dashboard and running the project")
+    rp.h2("5.8 Dashboard and running the project")
     rp.code('''
 pip install -r requirements.txt
 python run_analysis.py                    # local engine -> results/<dataset>/
@@ -564,10 +584,10 @@ python scripts/build_report.py            # regenerate this report
         f"baseline ({pct(urh[5]['hit_rate_popularity'])}). On Groceries the two are equal within "
         f"noise ({pct(grh[5]['hit_rate_rules'])} vs {pct(grh[5]['hit_rate_popularity'])}): with lifts "
         "below 2.2 the rules carry little information beyond item popularity. This is an important "
-        "finding the paper's toy data could not reveal."
+        "finding that a study which stops at mining the rules cannot reveal."
     )
     rp.h2("6.3 Optimised layout")
-    rp.figure(fig("groceries", "layout.png"), "Optimised store layout, Groceries (compare paper Fig. 3)", 6.4)
+    rp.figure(fig("groceries", "layout.png"), "Optimised store layout, Groceries", 6.4)
     rp.figure(fig("online_retail", "layout.png"), "Optimised catalogue layout, UCI Online Retail (first 8 of "
               f"{ul['zones']} zones)", 6.4)
     rp.table(
@@ -593,35 +613,36 @@ python scripts/build_report.py            # regenerate this report
     )
     rp.h2("6.4 Comparison with the reference paper")
     rp.table(
-        ["Aspect", "Kumar et al. (2024)", "This project"],
+        ["Aspect", "Karimah & Udayanti (2026)", "This project"],
         [
-            ["Data", "10 products, 30 transactions, 1 month",
+            ["Data", "Online book sales, Jan–Jun 2025: 74,090 transactions, 14,482 books",
              f"{n(up['raw_rows'] + gp['raw_rows'])} real rows; {n(up['transactions'] + gp['transactions'])} "
-             f"baskets; {n(up['unique_items'] + gp['unique_items'])} items"],
-            ["Platform", "Python + HTML/CSS website", "Apache Spark (DataFrame, SQL, MLlib, RDD) + Python + Streamlit"],
-            ["Algorithms", "Apriori, FP-Growth, Eclat", "Same three, local and distributed"],
-            ["Comparison validity", "Not reported", "Identical itemsets verified; 35 tests"],
-            ["Fastest algorithm", "Eclat", f"Eclat on both datasets ({ub['Apriori'] / ub['Eclat']:.1f}× "
-                                            f"faster than Apriori on UCI)"],
-            ["Thresholds", "Support 70%, confidence 90%",
+             f"baskets; {n(up['unique_items'] + gp['unique_items'])} items; two domains"],
+            ["Platform", "Single machine", "Apache Spark (DataFrame, SQL, MLlib, RDD) + Python + Streamlit"],
+            ["Algorithms", "Apriori, FP-Growth", "Apriori, FP-Growth, Eclat; local and distributed"],
+            ["Comparison validity", "Identical rules reported", "Identical itemsets verified; 35 tests"],
+            ["Most efficient", "FP-Growth (2.19 MB vs 469.5 MB memory; better on larger data)",
+             f"Eclat on both datasets ({ub['Apriori'] / ub['Eclat']:.1f}× faster than Apriori on UCI)"],
+            ["Thresholds", "Support 0.4%, confidence 40%",
              f"Support {pct(up['min_support'], 0)} / {pct(gp['min_support'], 1)}; "
              f"confidence {pct(up['min_confidence'], 0)} / {pct(gp['min_confidence'], 0)}"],
-            ["Strongest rules", "100% confidence (toy data)",
+            ["Strongest rule", "Confidence 90.3%, lift 183.3",
              f"UCI {pct(U['max_confidence'])} conf., lift {U['max_lift']:.0f}; "
              f"Groceries {pct(G['max_confidence'])} conf., lift {G['max_lift']:.1f}"],
-            ["Layout", "Manual grouping (Fig. 3)",
+            ["Layout", "Not covered",
              f"Louvain zones; {ul['improvement_factor']:.0f}× (UCI), {gl['improvement_factor']:.1f}× (Groceries) vs random"],
-            ["Recommendation quality", "Not evaluated",
+            ["Recommendation quality", "Not covered",
              f"UCI Hit@5 {pct(urh[5]['hit_rate_rules'])} vs {pct(urh[5]['hit_rate_popularity'])} baseline"],
         ],
-        widths=[1.4, 2.0, 3.1], caption="Paper vs this project", size=9.5, bold_first_col=True,
+        widths=[1.4, 2.3, 2.8], caption="Reference paper vs this project", size=9.5, bold_first_col=True,
     )
     rp.para(
-        "**Agreement:** like the paper, we find Eclat the most efficient of the three algorithms, and "
-        "rules are useful for grouping products. **Differences:** the paper's very high supports and "
-        "confidences come from a tiny hand-made sample. On real data the usable support thresholds are "
-        "70–700× lower (1% and 0.1% instead of 70%); "
-        "strong rules exist in the online catalogue but grocery rules are weak, and the benefit of "
+        "**Agreement:** like the paper, we find that the algorithms return identical results, so the "
+        "choice between them is a performance decision, and that FP-Growth overtakes Apriori as the "
+        "work grows (in our support sweep, at low support). **Differences:** Eclat, which the paper did "
+        "not test, is the fastest of the three on both our datasets. The paper's strongest rules (lift "
+        "183) come from book series bought together; we see the same pattern in the gift catalogue "
+        "(product families, lift up to 79) but weak rules in groceries, and the benefit of "
         "recommendations and layout depends on that strength."
     )
 
@@ -726,14 +747,14 @@ python scripts/build_report.py            # regenerate this report
     rp.h2("7.5 Observations")
     rp.numbered([
         f"**Eclat is the fastest** on both datasets ({ub['Apriori'] / ub['Eclat']:.1f}× faster than "
-        f"Apriori and {ub['FP-Growth'] / ub['Eclat']:.1f}× faster than FP-Growth on UCI), confirming "
-        "the paper's conclusion on real data. Bitset intersections replace database scans.",
+        f"Apriori and {ub['FP-Growth'] / ub['Eclat']:.1f}× faster than FP-Growth on UCI). Eclat was "
+        "not part of the reference paper's comparison. Bitset intersections replace database scans.",
         "**Algorithm ranking depends on support:** Apriori is competitive at high support but degrades "
         f"fastest as support drops; {crossover_text(u_sweep)}.",
         "**All three algorithms give identical results.** Choosing among them is purely a performance "
         "decision.",
         f"**Real supports are tiny:** the most frequent itemset is in only {pct(pd.read_csv(R('online_retail','top_items.csv')).iloc[0]['support'], 0)} "
-        "(UCI) and 16% (Groceries) of transactions; the paper's 70% threshold would find nothing.",
+        "(UCI) and 16% (Groceries) of transactions, so useful thresholds must be low.",
         f"**Rule strength depends on the domain:** gift-catalogue product families give lift up to "
         f"{U['max_lift']:.0f} and {ul['improvement_factor']:.0f}× better layouts, while grocery staples "
         f"give lift ≤ {G['max_lift']:.1f} and almost no gain over popularity.",
@@ -751,8 +772,10 @@ python scripts/build_report.py            # regenerate this report
     ])
     rp.h2("7.7 Conclusion")
     rp.para(
-        "The project reproduces the reference paper's complete market-basket workflow on two real "
-        "datasets totalling more than half a million rows, and implements it on Apache Spark. A "
+        "The project carries out a complete market-basket workflow on two real datasets totalling "
+        "more than half a million rows and implements it on Apache Spark, extending the reference "
+        "paper (Karimah and Udayanti, 2026) from two algorithms on one machine to three algorithms on "
+        "Spark with business applications. A "
         "verified, like-for-like comparison confirms that Eclat is the most efficient algorithm and "
         "shows how all three scale with support and data size. The mined rules drive a recommender "
         "that beats a popularity baseline 3.5–6× on future UCI transactions, and a layout that keeps "
@@ -799,9 +822,9 @@ python scripts/build_report.py            # regenerate this report
     ])
     rp.h2("8.3 References")
     refs = [
-        "P. Kumar, K. N. Manisha and M. Nivetha, “Market Basket Analysis for Retail Sales Optimization,” "
-        "in Proc. 2nd Int. Conf. on Emerging Trends in Information Technology and Engineering (ICETITE), "
-        "IEEE, 2024, doi: 10.1109/IC-ETITE58242.2024.10493283.",
+        "S. R. Karimah and E. D. Udayanti, “Comparison of Apriori and FP-Growth Algorithms in Market "
+        "Basket Analysis for Online Book Sales,” J. Applied Informatics and Computing (JAIC), vol. 10, "
+        "no. 1, pp. 566–574, Feb. 2026.",
         "D. Chen, “Online Retail,” UCI Machine Learning Repository, 2015, doi: 10.24432/C5BW33.",
         "D. Chen, S. L. Sain and K. Guo, “Data mining for the online retail industry: A case study of "
         "RFM model-based customer segmentation using data mining,” J. Database Marketing and Customer "
@@ -822,9 +845,6 @@ python scripts/build_report.py            # regenerate this report
         "large networks,” J. Statistical Mechanics, P10008, 2008.",
         "S. Brin, R. Motwani, J. D. Ullman and S. Tsur, “Dynamic itemset counting and implication rules "
         "for market basket data,” in Proc. ACM SIGMOD, 1997, pp. 255–264.",
-        "S. R. Karimah and E. D. Udayanti, “Comparison of Apriori and FP-Growth Algorithms in Market "
-        "Basket Analysis for Online Book Sales,” J. Applied Informatics and Computing (JAIC), vol. 10, "
-        "no. 1, pp. 566–574, Feb. 2026.",
     ]
     rp.numbered(refs)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
