@@ -208,7 +208,7 @@ def build(toc_pages=None):
         ],
         widths=[1.4, 5.1], caption="Reference paper summary", bold_first_col=True,
     )
-    rp.h2("2.2 Existing approaches (literature reviewed in the paper)")
+    rp.h2("2.2 Existing approaches (literature reviewed in the paper and recent work)")
     rp.table(
         ["Ref.", "Approach", "Contribution", "Limitation noted"],
         [
@@ -234,8 +234,19 @@ def build(toc_pages=None):
              "Higher compute; no placement"],
             ["Kumar et al., 2024 (selected)", "Apriori + FP-Growth + Eclat, layout, website",
              "Compares 3 algorithms, adds layout", "Toy data; see Section 2.3"],
+            ["Karimah & Udayanti, 2026", "Apriori vs FP-Growth on online book sales (74,090 transactions)",
+             "Identical rules from both; FP-Growth far lighter on memory", "Two algorithms only; single machine"],
         ],
         widths=[1.35, 1.75, 1.75, 1.65], caption="Existing approaches", size=9,
+    )
+    rp.para(
+        "A recent study by Karimah and Udayanti (2026) compares Apriori and FP-Growth on 74,090 "
+        "online book-sale transactions with 14,482 unique items. Both algorithms produced identical "
+        "association rules, and FP-Growth used far less memory than Apriori (2.19 MB against 469.5 MB). "
+        "This supports two choices in this project: checking that all algorithms return identical "
+        "output before comparing their speed, and testing on real online-retail data (the UCI dataset) "
+        "rather than a small example. This project goes further by adding Eclat, running all three "
+        "algorithms on Apache Spark, and sweeping support and data size."
     )
     rp.h2("2.3 Gaps in the existing approach addressed by this project")
     rp.bullets([
@@ -811,6 +822,9 @@ python scripts/build_report.py            # regenerate this report
         "large networks,” J. Statistical Mechanics, P10008, 2008.",
         "S. Brin, R. Motwani, J. D. Ullman and S. Tsur, “Dynamic itemset counting and implication rules "
         "for market basket data,” in Proc. ACM SIGMOD, 1997, pp. 255–264.",
+        "S. R. Karimah and E. D. Udayanti, “Comparison of Apriori and FP-Growth Algorithms in Market "
+        "Basket Analysis for Online Book Sales,” J. Applied Informatics and Computing (JAIC), vol. 10, "
+        "no. 1, pp. 566–574, Feb. 2026.",
     ]
     rp.numbered(refs)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
