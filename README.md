@@ -2,16 +2,19 @@
 
 **CSE557 Big Data Analytics · Dataset Analysis for Real-Time Scenarios · M S Ramaiah Institute of Technology**
 
-Reference paper: P. Kumar, K. N. Manisha, M. Nivetha, *Market Basket Analysis for Retail Sales
-Optimization*, IEEE ICETITE 2024, doi:[10.1109/IC-ETITE58242.2024.10493283](https://doi.org/10.1109/IC-ETITE58242.2024.10493283)
+Faculty: Uzma Sulthana · Team: Bhavatej V (1MS24CS049), K S Dev Nanjappa (1MS24CS073)
 
-This project reproduces the paper's workflow (preprocess → Apriori / FP-Growth / Eclat → pick the most
-efficient → frequent itemsets → recommendations and store layout) on **two real datasets with
-580,674 rows**, runs it on **Apache Spark**, and adds what the paper leaves out: a verified fair
-algorithm comparison, support and data-size sweeps, a hold-out evaluation of the recommender and a
-measurable layout optimisation.
+Reference paper: S. R. Karimah and E. D. Udayanti, *Comparison of Apriori and FP-Growth Algorithms in
+Market Basket Analysis for Online Book Sales*, Journal of Applied Informatics and Computing (JAIC),
+vol. 10, no. 1, pp. 566–574, February 2026.
 
-## Headline results (local engine; see `results/*/summary.json`)
+The reference paper compares two algorithms (Apriori and FP-Growth) on one machine, on one dataset of
+online book sales from 2025, and stops at the mined rules. This project extends it: **three
+algorithms** (Apriori, FP-Growth, Eclat), **two real datasets with 580,674 rows**, run on **Apache
+Spark**, with a verified fair comparison, support and data-size sweeps, a hold-out evaluation of a
+rule-based recommender and a measurable store-layout optimisation.
+
+## Headline results (local engine, laptop run; see `results/*/summary.json`)
 
 | | UCI Online Retail | Groceries |
 |---|---|---|
@@ -20,15 +23,15 @@ measurable layout optimisation.
 | Min support / confidence | 1% / 30% | 0.1% / 5% |
 | Frequent itemsets / rules | 1,892 / 1,502 | 750 / 94 |
 | Strongest rule | 95% confidence, lift 79 | 26% confidence, lift 2.2 |
-| Apriori · FP-Growth · Eclat (s) | 3.40 · 2.70 · **0.36** | 0.034 · 0.048 · **0.021** |
+| Apriori · FP-Growth · Eclat (s, median of 3) | 10.42 · 6.47 · **1.15** | 0.130 · 0.186 · **0.065** |
 | Identical itemsets from all 3 algorithms | ✅ | ✅ |
 | Recommender Hit@5 vs popularity baseline | **9.7% vs 2.4% (4.1×)** | 25.9% vs 25.7% (≈1×) |
 | Co-purchases kept inside one layout zone | **69% vs 4.7% random (15×)** | 16% vs 13% random (1.2×) |
 
-**Main findings:** Eclat is the fastest algorithm, as the paper reports, and here that comparison is
-checked for identical output. Apriori degrades fastest as support falls. Usable support thresholds on real
-data are 70–700× lower than the paper's 70%. Rules from the gift catalogue are strong and useful;
-grocery-trip rules are weak and add almost nothing over popularity.
+**Main findings:** all three algorithms return identical itemsets (as the reference paper found for
+Apriori and FP-Growth), so the choice is purely about speed. Eclat, which the paper did not test, is
+the fastest on both datasets. Apriori degrades fastest as support falls. Rules from the gift catalogue
+are strong and useful; grocery-trip rules are weak and add almost nothing over popularity.
 
 ## Project structure
 
@@ -47,7 +50,7 @@ grocery-trip rules are weak and add almost nothing over popularity.
 ├── tests/                   # 35 tests (brute-force checks, Spark logic, metrics)
 ├── data/raw/                # online_retail.csv.gz, groceries_dataset.csv (real data)
 ├── results/                 # generated CSV / JSON / PNG
-├── scripts/                 # build_report.py, build_slides.py, make_diagram.py, redraw_charts.py
+├── scripts/                 # build_report.py, build_student_ppt.py, make_architecture.py, make_diagram.py
 └── docs/                    # report (.docx), presentation (.pptx), templates, figures
 ```
 
@@ -64,7 +67,8 @@ spark-submit spark_pipeline.py      # Spark engine (or: python spark_pipeline.py
 streamlit run app.py                # dashboard at http://localhost:8501
 
 python scripts/build_report.py      # regenerate docs/BDA_Market_Basket_Report.docx
-python scripts/build_slides.py      # regenerate docs/BDA_Market_Basket_Presentation.pptx
+python scripts/build_student_ppt.py # regenerate docs/BDA_Market_Basket_Presentation.pptx
+python scripts/make_architecture.py # regenerate docs/figures/architecture.png
 ```
 
 Useful Spark options:
@@ -79,8 +83,8 @@ spark-submit spark_pipeline.py --skip-apriori           # skip the slowest algor
 On Windows: set `JAVA_HOME` to a JDK 17 folder. The pipeline writes its results with `toPandas()`,
 so it does **not** need `winutils.exe`.
 
-After a Spark run, re-run the two `scripts/build_*.py` commands. The Spark timings, partition
-experiment and volume experiment are then added to the report and the slides automatically.
+After a Spark run, re-run the two `scripts/build_*.py` commands so the report and slides pick up
+the new Spark timings.
 
 ## What runs where
 

@@ -17,8 +17,8 @@ from mba.recommender import RuleRecommender  # noqa: E402
 from mba.rules import generate_rules  # noqa: E402
 from mba.spark_algorithms import spark_apriori, spark_eclat  # noqa: E402
 
-# Table 1 of Kumar et al. (ICETITE 2024): the 8 sample transactions shown
-PAPER_TABLE_1 = [
+# Small hand-checkable grocery example: 8 transactions
+SAMPLE_TRANSACTIONS = [
     ["Sugar", "Egg", "Rice", "Milk", "Tea", "Salt"],
     ["Cereal", "Sugar", "Milk", "Tea"],
     ["Salt", "Tea", "Rice", "Egg", "Oil"],
@@ -53,10 +53,10 @@ def random_db(seed, n_tx=300, n_items=14, p=0.3):
 
 
 @pytest.mark.parametrize("min_count", [2, 3, 4, 5])
-def test_paper_table1_all_algorithms_match_brute_force(min_count):
-    expected = brute_force(PAPER_TABLE_1, min_count)
+def test_sample_all_algorithms_match_brute_force(min_count):
+    expected = brute_force(SAMPLE_TRANSACTIONS, min_count)
     for name, algo in ALGORITHMS.items():
-        assert algo(PAPER_TABLE_1, min_count) == expected, name
+        assert algo(SAMPLE_TRANSACTIONS, min_count) == expected, name
 
 
 @pytest.mark.parametrize("seed", range(8))
@@ -85,8 +85,8 @@ def test_min_count_rounding():
 
 
 def test_rule_metrics_by_hand():
-    # Milk appears in 5 of 8 paper transactions, Tea in 7, {Milk, Tea} in 5
-    its = ALGORITHMS["Apriori"](PAPER_TABLE_1, 1)
+    # Milk appears in 5 of the 8 sample transactions, Tea in 7, {Milk, Tea} in 5
+    its = ALGORITHMS["Apriori"](SAMPLE_TRANSACTIONS, 1)
     rules = generate_rules(its, 8)
     r = rules[(rules.antecedent == "Milk") & (rules.consequent == "Tea")].iloc[0]
     assert r.support == pytest.approx(5 / 8)
@@ -96,9 +96,9 @@ def test_rule_metrics_by_hand():
 
 
 def test_recommender_prefers_strong_rule_over_popularity():
-    its = ALGORITHMS["Eclat"](PAPER_TABLE_1, 2)
+    its = ALGORITHMS["Eclat"](SAMPLE_TRANSACTIONS, 2)
     rules = generate_rules(its, 8, min_confidence=0.5, min_lift=1.0)
-    pop = {i: sum(i in t for t in PAPER_TABLE_1) / 8 for t in PAPER_TABLE_1 for i in t}
+    pop = {i: sum(i in t for t in SAMPLE_TRANSACTIONS) / 8 for t in SAMPLE_TRANSACTIONS for i in t}
     rec = RuleRecommender(rules, pop)
     out = rec.recommend(["Egg"], k=3, with_scores=True)
     # Egg -> Rice has confidence 1.0 (3/3) which beats any prior

@@ -1,6 +1,6 @@
 """
-From-scratch implementations of the three frequent-itemset algorithms used in
-the reference paper (Kumar et al., ICETITE 2024):
+From-scratch implementations of the three classical frequent-itemset algorithms
+compared in this project:
 
     * Apriori   - level-wise candidate generation + database scan (horizontal)
     * FP-Growth - FP-tree + recursive conditional pattern bases (no candidates)

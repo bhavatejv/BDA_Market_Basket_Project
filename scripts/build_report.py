@@ -472,7 +472,7 @@ rules    = model.associationRules      # antecedent, consequent, confidence, lif
         "automated tests (tests/test_algorithms.py), which check:"
     )
     rp.bullets([
-        "all three algorithms equal a brute-force enumeration on a small 30-transaction example and "
+        "all three algorithms equal a brute-force enumeration on a small 8-transaction grocery example and "
         "on 24 random databases;",
         "the Spark Apriori and Eclat code equals the local result for 1, 3 and 7 partitions (run "
         "through an in-process stand-in for the RDD API);",
