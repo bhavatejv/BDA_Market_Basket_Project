@@ -70,14 +70,6 @@ with st.sidebar:
     st.caption("CSE557 Big Data Analytics · Dataset Analysis for Real-Time Scenarios")
     label = st.selectbox("Dataset", list(DATASETS))
     key = DATASETS[label]
-    st.markdown("---")
-    st.markdown(
-        "**Reference paper**  \nP. Kumar, K. N. Manisha, M. Nivetha, *Market Basket Analysis "
-        "for Retail Sales Optimization*, IEEE ICETITE 2024, "
-        "doi:10.1109/IC-ETITE58242.2024.10493283"
-    )
-    st.markdown("---")
-    st.markdown("**Pipeline**  \n`run_analysis.py` → local engine  \n`spark_pipeline.py` → Apache Spark")
 
 summary = load_json(key, "summary.json")
 if summary is None:
@@ -116,7 +108,11 @@ with tabs[0]:
     top = load_csv(key, "top_items.csv")
     with left:
         st.markdown("**Top 15 items by support**")
-        t = top.head(15).set_index("item")[["support"]] * 100
+        # Streamlit sorts bar labels alphabetically, so prefix the rank (01., 02., ...)
+        # to keep the bars in support order, most popular at the top
+        t = top.head(15).reset_index(drop=True)
+        t["item"] = [f"{i + 1:02d}. {name}" for i, name in enumerate(t["item"])]
+        t = t.set_index("item")[["support"]] * 100
         st.bar_chart(t.rename(columns={"support": "support %"}), horizontal=True, color="#257de0")
     monthly = load_csv(key, "monthly.csv")
     with right:
