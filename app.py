@@ -280,25 +280,34 @@ with tabs[5]:
 # Paper comparison
 # --------------------------------------------------------------------------
 with tabs[6]:
-    st.subheader("Reference paper vs this project")
+    st.subheader("Recent research paper vs this project")
+    st.caption("S. R. Karimah and E. D. Udayanti, \"Comparison of Apriori and FP-Growth Algorithms in "
+               "Market Basket Analysis for Online Book Sales\", JAIC vol. 10, no. 1, Feb 2026.")
     other = load_json("groceries" if key == "online_retail" else "online_retail", "summary.json")
     g = summary if key == "groceries" else other
     u = summary if key == "online_retail" else other
     rows = [
-        ("Data", "Grocery sample: 10 products, 30 transactions, 1 month",
+        ("Data", "Online book sales: 74,090 transactions, 14,482 books (Jan–Jun 2025)",
          f"UCI Online Retail {u['profile']['raw_rows']:,} rows / {u['profile']['transactions']:,} invoices; "
          f"Groceries {g['profile']['raw_rows']:,} rows / {g['profile']['transactions']:,} trips"),
-        ("Platform", "HTML/CSS website, single machine", "Apache Spark (DataFrame, MLlib, RDD) + Python engine + Streamlit"),
-        ("Algorithms", "Apriori, FP-Growth, Eclat", "Apriori, FP-Growth, Eclat (local and distributed)"),
-        ("Fairness check", "not reported", "identical itemsets verified for all three algorithms"),
-        ("Fastest", "Eclat", f"{u['fastest_algorithm']} (UCI), {g['fastest_algorithm']} (Groceries)"),
-        ("Rule strength", "confidence up to 100% on toy data",
+        ("Platform", "Single machine, not distributed",
+         "Apache Spark (DataFrame, MLlib, RDD) + Python engine + Streamlit"),
+        ("Algorithms", "Apriori, FP-Growth",
+         "Apriori, FP-Growth, Eclat (local and distributed)"),
+        ("Fairness check", "same rules from both algorithms reported",
+         "identical itemsets verified for all three algorithms"),
+        ("Fastest", "FP-Growth on large data (Apriori on small data)",
+         f"{u['fastest_algorithm']} (UCI), {g['fastest_algorithm']} (Groceries)"),
+        ("Rule strength", "max confidence 90.3%, lift 183.3",
          f"UCI max confidence {pct(u['max_confidence'])}, max lift {u['max_lift']:.1f}; "
          f"Groceries max confidence {pct(g['max_confidence'])}, max lift {g['max_lift']:.2f}"),
-        ("Layout", "manual grouping (Fig. 3)",
+        ("Layout", "not covered",
          f"Louvain zones; co-purchases inside a zone {u['layout']['improvement_factor']:.1f}× (UCI) and "
          f"{g['layout']['improvement_factor']:.1f}× (Groceries) vs random"),
-        ("Evaluation", "execution time only",
+        ("Evaluation", "execution time and memory (Apriori 469.5 MB vs FP-Growth 2.19 MB)",
          "execution time, support sweep, scaling, temporal hold-out Hit@k vs popularity baseline"),
     ]
-    st.dataframe(pd.DataFrame(rows, columns=["Aspect", "Kumar et al. 2024", "This project"]), hide_index=True)
+    st.dataframe(
+        pd.DataFrame(rows, columns=["Aspect", "Karimah & Udayanti 2026", "This project"]),
+        hide_index=True,
+    )
